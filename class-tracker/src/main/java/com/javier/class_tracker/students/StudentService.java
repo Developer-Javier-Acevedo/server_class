@@ -45,6 +45,8 @@ public class StudentService {
 
         if (data.getFullName() != null)
             existing.setFullName(data.getFullName());
+        if (data.getAge() != null)
+            existing.setAge(data.getAge());
         if (data.getEmail() != null)
             existing.setEmail(data.getEmail());
         if (data.getTargetLevel() != null)
@@ -53,6 +55,7 @@ public class StudentService {
             existing.setInterests(data.getInterests());
         if (data.getLearningPreferences() != null)
             existing.setLearningPreferences(data.getLearningPreferences());
+        
         return existing; 
     }
 
@@ -104,6 +107,11 @@ public class StudentService {
                         StudentRepository.CountryCount::getCountryCode,
                         cc -> cc.getTotal()
                 ));
+    }
+
+    public Student getById(Long id) {
+    return repository.findById(id)
+        .orElseThrow(() -> new RuntimeException("Student not found"));
     }
 
     
